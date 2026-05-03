@@ -1,0 +1,543 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://scripts/main.gd" type="Script" id=1]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_horizontal_guides_": [ 924.0 ]
+}
+
+[node name="UI" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Titulo" type="Label" parent="UI"]
+margin_left = 40.0
+margin_top = 40.0
+margin_right = 480.0
+margin_bottom = 80.0
+text = "El Oso Comerciante"
+align = 1
+valign = 1
+
+[node name="EstadoGlobal" type="Label" parent="UI"]
+margin_left = 40.0
+margin_top = 100.0
+margin_right = 480.0
+margin_bottom = 140.0
+text = "Estado global"
+align = 1
+
+[node name="AvanzarSemana" type="Button" parent="UI"]
+margin_left = 150.0
+margin_top = 160.0
+margin_right = 330.0
+margin_bottom = 210.0
+text = "Avanzar semana"
+
+[node name="CajaAlmacen" type="Panel" parent="UI"]
+margin_left = 40.0
+margin_top = 250.0
+margin_right = 480.0
+margin_bottom = 450.0
+
+[node name="Contenido" type="Label" parent="UI/CajaAlmacen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_bottom = -60.0
+text = "ALMACEN"
+align = 1
+valign = 1
+
+[node name="AbrirAlmacen" type="Button" parent="UI/CajaAlmacen"]
+anchor_left = 0.3
+anchor_right = 0.7
+margin_top = 140.0
+margin_bottom = 180.0
+text = "Abrir almacen"
+
+[node name="CajaMiel" type="Panel" parent="UI"]
+margin_left = 40.0
+margin_top = 480.0
+margin_right = 480.0
+margin_bottom = 680.0
+
+[node name="Contenido" type="Label" parent="UI/CajaMiel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_bottom = -60.0
+text = "TIENDA DE MIEL"
+align = 1
+valign = 1
+
+[node name="AbrirMiel" type="Button" parent="UI/CajaMiel"]
+anchor_left = 0.3
+anchor_right = 0.7
+margin_top = 140.0
+margin_bottom = 180.0
+text = "Abrir tienda"
+
+[node name="CajaPeriodicos" type="Panel" parent="UI"]
+margin_left = 40.0
+margin_top = 710.0
+margin_right = 480.0
+margin_bottom = 910.0
+
+[node name="Contenido" type="Label" parent="UI/CajaPeriodicos"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_bottom = -60.0
+text = "TIENDA DE PERIODICOS"
+align = 1
+valign = 1
+
+[node name="AbrirPeriodicos" type="Button" parent="UI/CajaPeriodicos"]
+anchor_left = 0.3
+anchor_right = 0.7
+margin_top = 140.0
+margin_bottom = 180.0
+text = "Abrir tienda"
+
+[node name="PanelDerecha" type="Panel" parent="UI"]
+anchor_left = 0.5
+anchor_top = 0.05
+anchor_right = 1.0
+anchor_bottom = 0.95
+margin_left = 10.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = -10.0
+
+[node name="Label" type="Label" parent="UI/PanelDerecha"]
+margin_left = 20.0
+margin_top = 20.0
+margin_right = 400.0
+margin_bottom = 60.0
+text = "Panel derecho visible"
+align = 1
+valign = 1
+
+[node name="VentanaMiel" type="Panel" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Titulo" type="Label" parent="UI/VentanaMiel"]
+margin_left = 20.0
+margin_top = 16.0
+margin_right = 460.0
+margin_bottom = 38.0
+text = "Decisiones de la semana (Miel)"
+
+[node name="LblEnvio" type="Label" parent="UI/VentanaMiel"]
+margin_left = 20.0
+margin_top = 58.0
+margin_right = 110.0
+margin_bottom = 78.0
+text = "Envio:"
+
+[node name="InputEnvio" type="SpinBox" parent="UI/VentanaMiel"]
+margin_left = 140.0
+margin_top = 54.0
+margin_right = 270.0
+margin_bottom = 78.0
+max_value = 10000.0
+
+[node name="LblPedido" type="Label" parent="UI/VentanaMiel"]
+margin_left = 20.0
+margin_top = 98.0
+margin_right = 110.0
+margin_bottom = 118.0
+text = "Pedido:"
+
+[node name="InputPedido" type="SpinBox" parent="UI/VentanaMiel"]
+margin_left = 140.0
+margin_top = 94.0
+margin_right = 270.0
+margin_bottom = 118.0
+max_value = 10000.0
+
+[node name="LblPrecio" type="Label" parent="UI/VentanaMiel"]
+margin_left = 20.0
+margin_top = 138.0
+margin_right = 110.0
+margin_bottom = 158.0
+text = "Precio:"
+
+[node name="InputPrecio" type="SpinBox" parent="UI/VentanaMiel"]
+margin_left = 140.0
+margin_top = 134.0
+margin_right = 270.0
+margin_bottom = 158.0
+max_value = 1000.0
+step = 0.1
+
+[node name="BtnAplicar" type="Button" parent="UI/VentanaMiel"]
+margin_left = 20.0
+margin_top = 190.0
+margin_right = 160.0
+margin_bottom = 225.0
+text = "Guardar miel"
+
+[node name="BtnMejorar" type="Button" parent="UI/VentanaMiel"]
+margin_left = 180.0
+margin_top = 190.0
+margin_right = 340.0
+margin_bottom = 225.0
+text = "Mejorar calidad"
+
+[node name="InputExpandir" type="SpinBox" parent="UI/VentanaMiel"]
+margin_left = 140.0
+margin_top = 235.0
+margin_right = 270.0
+margin_bottom = 259.0
+max_value = 10000.0
+
+[node name="LblExpandir" type="Label" parent="UI/VentanaMiel"]
+margin_left = 20.0
+margin_top = 239.0
+margin_right = 120.0
+margin_bottom = 259.0
+text = "Expandir:"
+
+[node name="BtnExpandir" type="Button" parent="UI/VentanaMiel"]
+margin_left = 290.0
+margin_top = 234.0
+margin_right = 430.0
+margin_bottom = 259.0
+text = "Expandir tienda"
+
+[node name="InfoMiel" type="Label" parent="UI/VentanaMiel"]
+margin_left = 20.0
+margin_top = 275.0
+margin_right = 470.0
+margin_bottom = 312.0
+text = "Info miel"
+
+[node name="VentanaPeriodicos" type="Panel" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Titulo" type="Label" parent="UI/VentanaPeriodicos"]
+margin_left = 20.0
+margin_top = 16.0
+margin_right = 460.0
+margin_bottom = 38.0
+text = "Decisiones de la semana (Periodicos)"
+
+[node name="LblEnvio" type="Label" parent="UI/VentanaPeriodicos"]
+margin_left = 20.0
+margin_top = 58.0
+margin_right = 110.0
+margin_bottom = 78.0
+text = "Envio:"
+
+[node name="InputEnvio" type="SpinBox" parent="UI/VentanaPeriodicos"]
+margin_left = 140.0
+margin_top = 54.0
+margin_right = 270.0
+margin_bottom = 78.0
+max_value = 10000.0
+
+[node name="LblPedido" type="Label" parent="UI/VentanaPeriodicos"]
+margin_left = 20.0
+margin_top = 98.0
+margin_right = 110.0
+margin_bottom = 118.0
+text = "Pedido:"
+
+[node name="InputPedido" type="SpinBox" parent="UI/VentanaPeriodicos"]
+margin_left = 140.0
+margin_top = 94.0
+margin_right = 270.0
+margin_bottom = 118.0
+max_value = 10000.0
+
+[node name="LblPrecio" type="Label" parent="UI/VentanaPeriodicos"]
+margin_left = 20.0
+margin_top = 138.0
+margin_right = 110.0
+margin_bottom = 158.0
+text = "Precio:"
+
+[node name="InputPrecio" type="SpinBox" parent="UI/VentanaPeriodicos"]
+margin_left = 140.0
+margin_top = 134.0
+margin_right = 270.0
+margin_bottom = 158.0
+max_value = 1000.0
+step = 0.1
+
+[node name="LblPublicidad" type="Label" parent="UI/VentanaPeriodicos"]
+margin_left = 20.0
+margin_top = 178.0
+margin_right = 130.0
+margin_bottom = 198.0
+text = "Bloques publi:"
+
+[node name="InputPublicidad" type="SpinBox" parent="UI/VentanaPeriodicos"]
+margin_left = 140.0
+margin_top = 174.0
+margin_right = 270.0
+margin_bottom = 198.0
+max_value = 500.0
+
+[node name="BtnAplicar" type="Button" parent="UI/VentanaPeriodicos"]
+margin_left = 20.0
+margin_top = 230.0
+margin_right = 190.0
+margin_bottom = 265.0
+text = "Guardar periodicos"
+
+[node name="BtnMejorar" type="Button" parent="UI/VentanaPeriodicos"]
+margin_left = 210.0
+margin_top = 230.0
+margin_right = 380.0
+margin_bottom = 265.0
+text = "Mejorar calidad"
+
+[node name="LblExpandir" type="Label" parent="UI/VentanaPeriodicos"]
+margin_left = 20.0
+margin_top = 280.0
+margin_right = 130.0
+margin_bottom = 300.0
+text = "Expandir:"
+
+[node name="InputExpandir" type="SpinBox" parent="UI/VentanaPeriodicos"]
+margin_left = 140.0
+margin_top = 276.0
+margin_right = 270.0
+margin_bottom = 300.0
+max_value = 10000.0
+
+[node name="BtnExpandir" type="Button" parent="UI/VentanaPeriodicos"]
+margin_left = 290.0
+margin_top = 276.0
+margin_right = 450.0
+margin_bottom = 301.0
+text = "Expandir tienda"
+
+[node name="InfoPeriodicos" type="Label" parent="UI/VentanaPeriodicos"]
+margin_left = 20.0
+margin_top = 315.0
+margin_right = 470.0
+margin_bottom = 350.0
+text = "Info periodicos"
+
+[node name="VentanaAlmacen" type="Panel" parent="UI"]
+visible = false
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Root" type="VBoxContainer" parent="UI/VentanaAlmacen"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 14.0
+margin_top = 14.0
+margin_right = -14.0
+margin_bottom = -14.0
+
+[node name="CajaLabel" type="Label" parent="UI/VentanaAlmacen/Root"]
+margin_right = 422.0
+margin_bottom = 14.0
+text = "Caja disponible"
+
+[node name="Columns" type="HBoxContainer" parent="UI/VentanaAlmacen/Root"]
+margin_top = 18.0
+margin_right = 422.0
+margin_bottom = 610.0
+size_flags_vertical = 3
+
+[node name="Left" type="PanelContainer" parent="UI/VentanaAlmacen/Root/Columns"]
+margin_right = 358.0
+margin_bottom = 592.0
+size_flags_horizontal = 3
+
+[node name="LeftPad" type="MarginContainer" parent="UI/VentanaAlmacen/Root/Columns/Left"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 351.0
+margin_bottom = 585.0
+
+[node name="LeftVBox" type="VBoxContainer" parent="UI/VentanaAlmacen/Root/Columns/Left/LeftPad"]
+margin_right = 344.0
+margin_bottom = 578.0
+
+[node name="HeadersFrame" type="PanelContainer" parent="UI/VentanaAlmacen/Root/Columns/Left/LeftPad/LeftVBox"]
+margin_right = 344.0
+margin_bottom = 28.0
+
+[node name="HeadersPad" type="MarginContainer" parent="UI/VentanaAlmacen/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 337.0
+margin_bottom = 21.0
+
+[node name="Headers" type="HBoxContainer" parent="UI/VentanaAlmacen/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame/HeadersPad"]
+margin_right = 330.0
+margin_bottom = 14.0
+
+[node name="HNombre" type="Label" parent="UI/VentanaAlmacen/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame/HeadersPad/Headers"]
+margin_right = 120.0
+margin_bottom = 14.0
+rect_min_size = Vector2( 120, 0 )
+text = "Producto"
+
+[node name="HActual" type="Label" parent="UI/VentanaAlmacen/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame/HeadersPad/Headers"]
+margin_left = 124.0
+margin_right = 214.0
+margin_bottom = 14.0
+rect_min_size = Vector2( 90, 0 )
+text = "Unidades"
+
+[node name="HPedido" type="Label" parent="UI/VentanaAlmacen/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame/HeadersPad/Headers"]
+margin_left = 218.0
+margin_right = 330.0
+margin_bottom = 14.0
+text = "Pedir sig. periodo"
+
+[node name="Rows" type="VBoxContainer" parent="UI/VentanaAlmacen/Root/Columns/Left/LeftPad/LeftVBox"]
+margin_top = 32.0
+margin_right = 344.0
+margin_bottom = 578.0
+size_flags_vertical = 3
+
+[node name="Right" type="PanelContainer" parent="UI/VentanaAlmacen/Root/Columns"]
+margin_left = 362.0
+margin_right = 422.0
+margin_bottom = 592.0
+size_flags_horizontal = 3
+
+[node name="RightPad" type="MarginContainer" parent="UI/VentanaAlmacen/Root/Columns/Right"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 53.0
+margin_bottom = 585.0
+
+[node name="StorageScroll" type="ScrollContainer" parent="UI/VentanaAlmacen/Root/Columns/Right/RightPad"]
+margin_right = 46.0
+margin_bottom = 578.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="StorageGrid" type="GridContainer" parent="UI/VentanaAlmacen/Root/Columns/Right/RightPad/StorageScroll"]
+columns = 20
+
+[node name="Bottom" type="HBoxContainer" parent="UI/VentanaAlmacen/Root"]
+margin_top = 614.0
+margin_right = 422.0
+margin_bottom = 638.0
+
+[node name="CapacidadLabel" type="Label" parent="UI/VentanaAlmacen/Root/Bottom"]
+margin_top = 5.0
+margin_right = 253.0
+margin_bottom = 19.0
+size_flags_horizontal = 3
+text = "Capacidad total / ocupado / libre"
+
+[node name="ExpandirInput" type="SpinBox" parent="UI/VentanaAlmacen/Root/Bottom"]
+margin_left = 257.0
+margin_right = 331.0
+margin_bottom = 24.0
+max_value = 10000.0
+
+[node name="BtnExpandirAlmacen" type="Button" parent="UI/VentanaAlmacen/Root/Bottom"]
+margin_left = 335.0
+margin_right = 422.0
+margin_bottom = 24.0
+disabled = true
+text = "Aumentar +"
+
+[node name="SaveToggle" type="HBoxContainer" parent="UI/VentanaAlmacen/Root"]
+margin_top = 642.0
+margin_right = 422.0
+margin_bottom = 662.0
+
+[node name="BtnGuardar" type="Button" parent="UI/VentanaAlmacen/Root/SaveToggle"]
+margin_right = 334.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+text = "Guardar ordenes"
+
+[node name="BtnModificar" type="Button" parent="UI/VentanaAlmacen/Root/SaveToggle"]
+margin_left = 338.0
+margin_right = 422.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+text = "Modificar"
+
+[node name="VentanaDesarrollo" type="WindowDialog" parent="UI"]
+margin_left = 130.0
+margin_top = 80.0
+margin_right = 900.0
+margin_bottom = 620.0
+window_title = "Panel de Desarrollo"
+
+[node name="TextoDebug" type="TextEdit" parent="UI/VentanaDesarrollo"]
+margin_left = 20.0
+margin_top = 20.0
+margin_right = 740.0
+margin_bottom = 450.0
+readonly = true
+
+[node name="AnalizarDemanda" type="Button" parent="UI/VentanaDesarrollo"]
+margin_left = 20.0
+margin_top = 470.0
+margin_right = 200.0
+margin_bottom = 505.0
+text = "Analizar demanda"
+
+[node name="DebugSquare" type="ColorRect" parent="UI"]
+visible = false
+margin_right = 100.0
+margin_bottom = 100.0
+color = Color( 1, 0, 0, 1 )
+
+[node name="DebugSquareBlue" type="ColorRect" parent="UI"]
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -100.0
+margin_top = -100.0
+color = Color( 0, 0, 1, 1 )
+
+[node name="DebugSquareYellow" type="ColorRect" parent="UI"]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -100.0
+margin_bottom = 100.0
+color = Color( 1, 1, 0, 1 )
+
+[node name="DebugSquareGreen" type="ColorRect" parent="UI"]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_top = -100.0
+margin_right = 100.0
+color = Color( 0, 1, 0, 1 )
+
+[connection signal="pressed" from="UI/AvanzarSemana" to="." method="_on_AvanzarSemana_pressed"]
+[connection signal="pressed" from="UI/CajaAlmacen/AbrirAlmacen" to="." method="_on_AbrirAlmacen_pressed"]
+[connection signal="pressed" from="UI/CajaMiel/AbrirMiel" to="." method="_on_AbrirMiel_pressed"]
+[connection signal="pressed" from="UI/CajaPeriodicos/AbrirPeriodicos" to="." method="_on_AbrirPeriodicos_pressed"]
+[connection signal="pressed" from="UI/VentanaMiel/BtnAplicar" to="." method="_on_GuardarMiel_pressed"]
+[connection signal="pressed" from="UI/VentanaMiel/BtnMejorar" to="." method="_on_MejorarMiel_pressed"]
+[connection signal="pressed" from="UI/VentanaMiel/BtnExpandir" to="." method="_on_ExpandirMiel_pressed"]
+[connection signal="pressed" from="UI/VentanaPeriodicos/BtnAplicar" to="." method="_on_GuardarPeriodicos_pressed"]
+[connection signal="pressed" from="UI/VentanaPeriodicos/BtnMejorar" to="." method="_on_MejorarPeriodicos_pressed"]
+[connection signal="pressed" from="UI/VentanaPeriodicos/BtnExpandir" to="." method="_on_ExpandirPeriodicos_pressed"]
+[connection signal="value_changed" from="UI/VentanaAlmacen/Root/Bottom/ExpandirInput" to="." method="_on_AlmacenExpandInput_value_changed"]
+[connection signal="pressed" from="UI/VentanaAlmacen/Root/Bottom/BtnExpandirAlmacen" to="." method="_on_ExpandirAlmacen_pressed"]
+[connection signal="pressed" from="UI/VentanaAlmacen/Root/SaveToggle/BtnGuardar" to="." method="_on_GuardarPedidosAlmacen_pressed"]
+[connection signal="pressed" from="UI/VentanaAlmacen/Root/SaveToggle/BtnModificar" to="." method="_on_ModificarPedidosAlmacen_pressed"]
+[connection signal="pressed" from="UI/VentanaDesarrollo/AnalizarDemanda" to="." method="_on_AnalizarDemanda_pressed"]

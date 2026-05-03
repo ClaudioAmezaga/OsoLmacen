@@ -1,0 +1,602 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://scripts/grid_scene.gd" type="Script" id=1]
+
+[node name="GridScene" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_top = 20.0
+margin_right = -20.0
+margin_bottom = -20.0
+custom_constants/separation = 20
+
+[node name="MainContent" type="HBoxContainer" parent="Layout"]
+margin_right = 984.0
+margin_bottom = 440.0
+size_flags_vertical = 3
+custom_constants/separation = 15
+
+[node name="GridContainer" type="GridContainer" parent="Layout/MainContent"]
+margin_right = 484.0
+margin_bottom = 440.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_constants/vseparation = 10
+custom_constants/hseparation = 10
+columns = 2
+
+[node name="Almacen" type="Button" parent="Layout/MainContent/GridContainer"]
+margin_right = 237.0
+margin_bottom = 140.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Almacen"
+
+[node name="Miel" type="Button" parent="Layout/MainContent/GridContainer"]
+margin_left = 247.0
+margin_right = 484.0
+margin_bottom = 140.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Miel"
+
+[node name="Periodicos" type="Button" parent="Layout/MainContent/GridContainer"]
+margin_top = 150.0
+margin_right = 237.0
+margin_bottom = 290.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Periodicos"
+
+[node name="PanelEmpty" type="Panel" parent="Layout/MainContent/GridContainer"]
+margin_left = 247.0
+margin_top = 150.0
+margin_right = 484.0
+margin_bottom = 290.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Desarrollo" type="Button" parent="Layout/MainContent/GridContainer"]
+margin_top = 300.0
+margin_right = 237.0
+margin_bottom = 440.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Desarrollo / Info"
+
+[node name="PanelExtra2" type="Panel" parent="Layout/MainContent/GridContainer"]
+margin_left = 247.0
+margin_top = 300.0
+margin_right = 484.0
+margin_bottom = 440.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="StatusPanel" type="PanelContainer" parent="Layout/MainContent"]
+margin_left = 499.0
+margin_right = 984.0
+margin_bottom = 440.0
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Layout/MainContent/StatusPanel"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 478.0
+margin_bottom = 433.0
+custom_constants/separation = 10
+
+[node name="InfoTitle" type="Label" parent="Layout/MainContent/StatusPanel/VBox"]
+margin_right = 471.0
+margin_bottom = 14.0
+text = "ESTADO DEL NEGOCIO"
+align = 1
+
+[node name="CajaValue" type="Label" parent="Layout/MainContent/StatusPanel/VBox"]
+margin_top = 24.0
+margin_right = 471.0
+margin_bottom = 38.0
+text = "Caja: 100.00 €"
+
+[node name="SemanaValue" type="Label" parent="Layout/MainContent/StatusPanel/VBox"]
+margin_top = 48.0
+margin_right = 471.0
+margin_bottom = 62.0
+text = "Semana: 1"
+
+[node name="GastosTitle" type="Label" parent="Layout/MainContent/StatusPanel/VBox"]
+margin_top = 72.0
+margin_right = 471.0
+margin_bottom = 86.0
+text = "INFORME DE GASTOS:"
+
+[node name="GastosReport" type="RichTextLabel" parent="Layout/MainContent/StatusPanel/VBox"]
+margin_top = 96.0
+margin_right = 471.0
+margin_bottom = 426.0
+size_flags_vertical = 3
+text = "Sin datos de la semana anterior."
+
+[node name="CenterBtn" type="CenterContainer" parent="Layout"]
+margin_top = 460.0
+margin_right = 984.0
+margin_bottom = 560.0
+rect_min_size = Vector2( 0, 100 )
+
+[node name="AvanzarSemana" type="Button" parent="Layout/CenterBtn"]
+margin_left = 292.0
+margin_top = 10.0
+margin_right = 692.0
+margin_bottom = 90.0
+rect_min_size = Vector2( 400, 80 )
+text = "Avanzar semana"
+
+[node name="VentanaDesarrollo" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_top = 20.0
+margin_right = -20.0
+margin_bottom = -20.0
+
+[node name="Panel" type="Panel" parent="VentanaDesarrollo"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="VentanaDesarrollo/Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_top = 20.0
+margin_right = -20.0
+margin_bottom = -20.0
+custom_constants/separation = 15
+
+[node name="Title" type="Label" parent="VentanaDesarrollo/Panel/VBox"]
+margin_right = 944.0
+margin_bottom = 14.0
+text = "PARÁMETROS TÉCNICOS DEL MOTOR (0.0.8)"
+align = 1
+
+[node name="InfoText" type="RichTextLabel" parent="VentanaDesarrollo/Panel/VBox"]
+margin_top = 29.0
+margin_right = 944.0
+margin_bottom = 461.0
+size_flags_vertical = 3
+bbcode_enabled = true
+
+[node name="BtnCerrarDev" type="Button" parent="VentanaDesarrollo/Panel/VBox"]
+margin_top = 476.0
+margin_right = 944.0
+margin_bottom = 520.0
+rect_min_size = Vector2( 0, 44 )
+text = "Confirmar / Cerrar"
+
+[node name="TwoPanelLayout" type="Control" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="BlackBackground" type="ColorRect" parent="TwoPanelLayout"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 1 )
+
+[node name="HBox" type="HBoxContainer" parent="TwoPanelLayout"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="LeftNav" type="VBoxContainer" parent="TwoPanelLayout/HBox"]
+margin_right = 253.0
+margin_bottom = 600.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
+custom_constants/separation = 15
+
+[node name="BtnAlmacenNav" type="Button" parent="TwoPanelLayout/HBox/LeftNav"]
+margin_right = 253.0
+margin_bottom = 50.0
+rect_min_size = Vector2( 0, 50 )
+text = "Almacén"
+
+[node name="BtnMielNav" type="Button" parent="TwoPanelLayout/HBox/LeftNav"]
+margin_top = 65.0
+margin_right = 253.0
+margin_bottom = 115.0
+rect_min_size = Vector2( 0, 50 )
+text = "Miel"
+
+[node name="BtnPeriodicosNav" type="Button" parent="TwoPanelLayout/HBox/LeftNav"]
+margin_top = 130.0
+margin_right = 253.0
+margin_bottom = 180.0
+rect_min_size = Vector2( 0, 50 )
+text = "Periódicos"
+
+[node name="GenericWindow" type="Panel" parent="TwoPanelLayout/HBox"]
+margin_left = 268.0
+margin_right = 984.0
+margin_bottom = 560.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.75
+
+[node name="Root" type="VBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 14.0
+margin_top = 14.0
+margin_right = -14.0
+margin_bottom = -14.0
+custom_constants/separation = 10
+
+[node name="WindowTitle" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root"]
+margin_right = 688.0
+margin_bottom = 40.0
+rect_min_size = Vector2( 0, 40 )
+text = "Título de la Ventana"
+align = 1
+valign = 1
+
+[node name="CajaLabel" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root"]
+margin_top = 50.0
+margin_right = 688.0
+margin_bottom = 64.0
+text = "Caja disponible"
+
+[node name="Columns" type="HBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root"]
+margin_top = 74.0
+margin_right = 688.0
+margin_bottom = 312.0
+size_flags_vertical = 3
+
+[node name="Left" type="PanelContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns"]
+margin_right = 342.0
+margin_bottom = 238.0
+size_flags_horizontal = 3
+
+[node name="LeftPad" type="MarginContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 335.0
+margin_bottom = 231.0
+
+[node name="LeftVBox" type="VBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left/LeftPad"]
+margin_right = 328.0
+margin_bottom = 224.0
+
+[node name="HeadersFrame" type="PanelContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left/LeftPad/LeftVBox"]
+margin_right = 328.0
+margin_bottom = 28.0
+
+[node name="HeadersPad" type="MarginContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 321.0
+margin_bottom = 21.0
+
+[node name="Headers" type="HBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame/HeadersPad"]
+margin_right = 314.0
+margin_bottom = 14.0
+
+[node name="HNombre" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame/HeadersPad/Headers"]
+margin_right = 120.0
+margin_bottom = 14.0
+rect_min_size = Vector2( 120, 0 )
+text = "Producto"
+
+[node name="HActual" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame/HeadersPad/Headers"]
+margin_left = 124.0
+margin_right = 214.0
+margin_bottom = 14.0
+rect_min_size = Vector2( 90, 0 )
+text = "Unidades"
+
+[node name="HPedido" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left/LeftPad/LeftVBox/HeadersFrame/HeadersPad/Headers"]
+margin_left = 218.0
+margin_right = 251.0
+margin_bottom = 14.0
+text = "Pedir"
+
+[node name="Rows" type="VBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Left/LeftPad/LeftVBox"]
+margin_top = 32.0
+margin_right = 328.0
+margin_bottom = 224.0
+size_flags_vertical = 3
+
+[node name="Right" type="PanelContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns"]
+margin_left = 346.0
+margin_right = 688.0
+margin_bottom = 238.0
+size_flags_horizontal = 3
+
+[node name="RightPad" type="MarginContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Right"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 335.0
+margin_bottom = 231.0
+
+[node name="StorageScroll" type="ScrollContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Right/RightPad"]
+margin_right = 328.0
+margin_bottom = 224.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="StorageGrid" type="GridContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Columns/Right/RightPad/StorageScroll"]
+columns = 20
+
+[node name="ShopControls" type="VBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root"]
+visible = false
+margin_top = 322.0
+margin_right = 688.0
+margin_bottom = 472.0
+custom_constants/separation = 10
+
+[node name="PrecioHBox" type="HBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls"]
+margin_right = 688.0
+margin_bottom = 24.0
+
+[node name="Label" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/PrecioHBox"]
+margin_top = 5.0
+margin_right = 150.0
+margin_bottom = 19.0
+rect_min_size = Vector2( 150, 0 )
+text = "Precio de venta:"
+
+[node name="InputPrecio" type="SpinBox" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/PrecioHBox"]
+margin_left = 154.0
+margin_right = 228.0
+margin_bottom = 24.0
+step = 0.1
+value = 2.0
+
+[node name="MatrixEnvio" type="GridContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls"]
+margin_top = 34.0
+margin_right = 688.0
+margin_bottom = 74.0
+columns = 2
+
+[node name="LabelU" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixEnvio"]
+margin_right = 150.0
+margin_bottom = 14.0
+text = "Unidades Envío"
+
+[node name="LabelP" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixEnvio"]
+margin_left = 154.0
+margin_right = 304.0
+margin_bottom = 14.0
+text = "Precio Unit / Total"
+
+[node name="InputEnvio" type="SpinBox" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixEnvio"]
+margin_top = 18.0
+margin_right = 150.0
+margin_bottom = 42.0
+max_value = 1000.0
+
+[node name="CosteEnvio" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixEnvio"]
+margin_left = 154.0
+margin_top = 23.0
+margin_right = 304.0
+margin_bottom = 37.0
+text = "0.2€ -> 0€"
+
+[node name="MatrixPubli" type="GridContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls"]
+margin_top = 84.0
+margin_right = 688.0
+margin_bottom = 124.0
+columns = 2
+
+[node name="LabelU" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixPubli"]
+margin_right = 150.0
+margin_bottom = 14.0
+text = "Bloques Publi"
+
+[node name="LabelP" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixPubli"]
+margin_left = 154.0
+margin_right = 304.0
+margin_bottom = 14.0
+text = "Precio / Total"
+
+[node name="InputPubli" type="SpinBox" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixPubli"]
+margin_top = 18.0
+margin_right = 150.0
+margin_bottom = 42.0
+max_value = 50.0
+
+[node name="CostePubli" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixPubli"]
+margin_left = 154.0
+margin_top = 23.0
+margin_right = 304.0
+margin_bottom = 37.0
+text = "10€ -> 0€"
+
+[node name="MejoraHBox" type="HBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls"]
+margin_top = 134.0
+margin_right = 688.0
+margin_bottom = 142.0
+
+[node name="InfoNivel" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MejoraHBox"]
+margin_top = 13.0
+margin_right = 200.0
+margin_bottom = 27.0
+rect_min_size = Vector2( 200, 0 )
+text = "Nivel de Calidad: 1"
+
+[node name="BtnMejorar" type="Button" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MejoraHBox"]
+margin_left = 204.0
+margin_right = 354.0
+margin_bottom = 40.0
+rect_min_size = Vector2( 150, 40 )
+text = "Mejorar Calidad"
+
+[node name="InfoTienda" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls"]
+margin_top = 152.0
+margin_right = 688.0
+margin_bottom = 166.0
+text = "Stock en tienda: 0 / 100"
+
+[node name="MatrixExpandTienda" type="GridContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls"]
+margin_top = 182.0
+margin_right = 688.0
+margin_bottom = 222.0
+columns = 2
+
+[node name="LabelU" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixExpandTienda"]
+margin_right = 150.0
+margin_bottom = 14.0
+text = "Expandir Tienda"
+
+[node name="LabelP" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixExpandTienda"]
+margin_left = 154.0
+margin_right = 304.0
+margin_bottom = 14.0
+text = "Precio / Total"
+
+[node name="InputExpandTienda" type="SpinBox" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixExpandTienda"]
+margin_top = 18.0
+margin_right = 150.0
+margin_bottom = 42.0
+max_value = 10000.0
+
+[node name="CosteExpandTienda" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixExpandTienda"]
+margin_left = 154.0
+margin_top = 23.0
+margin_right = 304.0
+margin_bottom = 37.0
+text = "0.8€ -> 0€"
+
+[node name="StoreVisualVBox" type="VBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls"]
+margin_top = 232.0
+margin_right = 688.0
+margin_bottom = 436.0
+rect_min_size = Vector2( 0, 200 )
+
+[node name="StoreGridScroll" type="ScrollContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/StoreVisualVBox"]
+margin_right = 688.0
+margin_bottom = 150.0
+rect_min_size = Vector2( 0, 150 )
+size_flags_vertical = 3
+
+[node name="StoreGrid" type="GridContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/StoreVisualVBox/StoreGridScroll"]
+columns = 20
+
+[node name="StorePercentLabel" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/StoreVisualVBox"]
+margin_top = 154.0
+margin_right = 688.0
+margin_bottom = 200.0
+size_flags_vertical = 3
+text = "Ocupación Tienda: 0%"
+align = 1
+valign = 1
+
+[node name="Bottom" type="HBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root"]
+margin_top = 457.0
+margin_right = 688.0
+margin_bottom = 481.0
+
+[node name="CapacidadLabel" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/Bottom"]
+margin_top = 5.0
+margin_right = 400.0
+margin_bottom = 19.0
+size_flags_horizontal = 3
+text = "Capacidad total / ocupado / libre"
+
+[node name="AlmacenPercentLabel" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/Bottom"]
+margin_left = 404.0
+margin_top = 5.0
+margin_right = 519.0
+margin_bottom = 19.0
+text = "Ocupación: 0%"
+
+[node name="MatrixExpandAlmacen" type="GridContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root/Bottom"]
+margin_left = 523.0
+margin_right = 688.0
+margin_bottom = 40.0
+columns = 2
+
+[node name="LabelU" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/Bottom/MatrixExpandAlmacen"]
+margin_right = 80.0
+margin_bottom = 14.0
+text = "Expandir"
+
+[node name="LabelP" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/Bottom/MatrixExpandAlmacen"]
+margin_left = 84.0
+margin_right = 164.0
+margin_bottom = 14.0
+text = "Total"
+
+[node name="ExpandirInput" type="SpinBox" parent="TwoPanelLayout/HBox/GenericWindow/Root/Bottom/MatrixExpandAlmacen"]
+margin_top = 18.0
+margin_right = 80.0
+margin_bottom = 42.0
+max_value = 10000.0
+
+[node name="CosteExpandAlm" type="Label" parent="TwoPanelLayout/HBox/GenericWindow/Root/Bottom/MatrixExpandAlmacen"]
+margin_left = 84.0
+margin_top = 23.0
+margin_right = 164.0
+margin_bottom = 37.0
+text = "0€"
+
+[node name="SaveToggle" type="HBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root"]
+margin_top = 491.0
+margin_right = 688.0
+margin_bottom = 511.0
+
+[node name="BtnGuardar" type="Button" parent="TwoPanelLayout/HBox/GenericWindow/Root/SaveToggle"]
+margin_right = 546.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+text = "Guardar cambios"
+
+[node name="BtnModificar" type="Button" parent="TwoPanelLayout/HBox/GenericWindow/Root/SaveToggle"]
+margin_left = 550.0
+margin_right = 688.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+text = "Modificar"
+
+[node name="ShopSaveToggle" type="HBoxContainer" parent="TwoPanelLayout/HBox/GenericWindow/Root"]
+margin_top = 515.0
+margin_right = 688.0
+margin_bottom = 535.0
+
+[node name="BtnShopGuardar" type="Button" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopSaveToggle"]
+margin_right = 546.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+text = "Guardar cambios tienda"
+
+[node name="BtnShopModificar" type="Button" parent="TwoPanelLayout/HBox/GenericWindow/Root/ShopSaveToggle"]
+margin_left = 550.0
+margin_right = 688.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+text = "Modificar"
+
+[node name="BtnConfirmar" type="Button" parent="TwoPanelLayout/HBox/GenericWindow/Root"]
+margin_top = 521.0
+margin_right = 688.0
+margin_bottom = 541.0
+text = "Confirmar"
+
+[connection signal="pressed" from="Layout/MainContent/GridContainer/Almacen" to="." method="_on_Almacen_pressed"]
+[connection signal="pressed" from="Layout/MainContent/GridContainer/Miel" to="." method="_on_Miel_pressed"]
+[connection signal="pressed" from="Layout/MainContent/GridContainer/Periodicos" to="." method="_on_Periodicos_pressed"]
+[connection signal="pressed" from="Layout/MainContent/GridContainer/Desarrollo" to="." method="_on_Desarrollo_pressed"]
+[connection signal="pressed" from="Layout/CenterBtn/AvanzarSemana" to="." method="_on_AvanzarSemana_pressed"]
+[connection signal="pressed" from="VentanaDesarrollo/Panel/VBox/BtnCerrarDev" to="." method="_on_ConfirmarDesarrollo_pressed"]
+[connection signal="pressed" from="TwoPanelLayout/HBox/LeftNav/BtnAlmacenNav" to="." method="_on_Almacen_pressed"]
+[connection signal="pressed" from="TwoPanelLayout/HBox/LeftNav/BtnMielNav" to="." method="_on_Miel_pressed"]
+[connection signal="pressed" from="TwoPanelLayout/HBox/LeftNav/BtnPeriodicosNav" to="." method="_on_Periodicos_pressed"]
+[connection signal="value_changed" from="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixEnvio/InputEnvio" to="." method="_on_envio_value_changed"]
+[connection signal="value_changed" from="TwoPanelLayout/HBox/GenericWindow/Root/ShopControls/MatrixExpandTienda/InputExpandTienda" to="." method="_on_expand_tienda_value_changed"]
